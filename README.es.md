@@ -2,7 +2,7 @@
 
 # OTA repair with DirtyFrag
 
-**Referencia: restauración de OTA/FOTA tras la inyección del kernel mediante DirtyFrag (y sus forks)**
+**Referencia: restauración de OTA/FOTA tras la inyección del kernel mediante DirtyFrag (y sus versiones derivadas, o forks)**
 
 [🇷🇺 Русский](README.md) · [🇬🇧 English](README.en.md) · [🇪🇸 Español](README.es.md)
 
@@ -12,13 +12,13 @@
 
 > [!WARNING]
 > **El parcheador puede dejar de funcionar si instalas las actualizaciones.**
-> Una actualización OTA incrementa la versión del bootloader (por ejemplo, U5 → S6). Después de eso, el exploit DirtyFrag puede dejar de ejecutarse en la nueva versión. Si todavía necesitas el parcheador, comprueba primero la compatibilidad y solo después actualiza.
+> Una actualización OTA puede incrementar la versión del bootloader (en el dispositivo probado, U5 → S6). No todas las OTA elevan la revisión del bootloader. Si todavía necesitas el parcheador, comprueba primero la compatibilidad y solo después actualiza.
 
 ---
 
 ## Qué es esto
 
-Una guía de referencia para el caso en que las actualizaciones OTA dejaron de funcionar tras la inyección del kernel mediante **DirtyFrag** (o sus forks). Aquí se explica cómo restaurar los paquetes OTA/FOTA **directamente desde el sistema en ejecución**, sin necesidad de flashear, y qué hacer si eso no funciona.
+Una guía de referencia para el caso en que las actualizaciones OTA dejaron de funcionar tras la inyección del kernel mediante **DirtyFrag** (o sus versiones derivadas, o forks). Aquí se explica cómo restaurar los paquetes OTA/FOTA **directamente desde el sistema en ejecución**, sin necesidad de flashear, y qué hacer si eso no funciona.
 
 ---
 
@@ -48,21 +48,21 @@ adb shell pm enable --user 0 com.samsung.sdm
 
 `com.samsung.sdm` es un paquete de reserva: actívalo por si acaso.
 
-Esto activa todos los paquetes necesarios para OTA/FOTA.
+Esto activa todos los paquetes necesarios para OTA/FOTA. La lista procede del dispositivo probado: la presencia y los nombres de los paquetes pueden variar entre versiones de firmware One UI y regiones.
 
 ---
 
 ## 2. Error «paquete no encontrado»
 
-Si aparece un log de JAVA enorme, en el 60–70% de los casos el error indica que el paquete no se encuentra. Se soluciona así:
+Si aparece un registro de Java enorme, en el 60–70% de los casos el error indica que el paquete no se encuentra. Se soluciona así:
 
 ```bash
 adb shell cmd package install-existing com.wssyncmldm
 ```
 
-Por qué funciona: lo más probable es que el script simplemente **elimine la aplicación** para evitar las actualizaciones. Pero la aplicación debe volver a instalarse, ya que está en la partición del sistema.
+Por qué funciona: lo más probable es que el script simplemente **elimine la aplicación** para evitar las actualizaciones. Pero la aplicación debe restaurarse, ya que está en la partición del sistema.
 
-Si no se instaló, flashea el kernel o el firmware stock. O intenta buscar el paquete APK por separado, aunque es poco probable que lo consigas.
+Si no se instaló, flashea el kernel o el firmware original. O intenta buscar el paquete APK por separado, aunque es poco probable que lo consigas.
 
 ---
 
@@ -82,7 +82,7 @@ Paquetes habilitados:
 adb shell pm list packages -e | grep -iE "wssyncmldm|soagent|updatecenter|sdm"
 ```
 
-Si aparecen todos los paquetes que activamos o instalamos, la tasa de éxito se estima en un **80%**.
+Si aparecen todos los paquetes que activamos o instalamos, la tasa de éxito estimada es de alrededor del **80%** (una estimación aproximada del autor en el dispositivo probado, no una medición estadística).
 
 ---
 
@@ -94,7 +94,7 @@ Si aparecen todos los paquetes que activamos o instalamos, la tasa de éxito se 
 Una vez completada la verificación de los paquetes, reinicia el dispositivo.
 
 > [!WARNING]
-> Es posible que se produzca un bootloop una o dos veces, o un arranque lento en la pantalla de inicio **«Samsung Galaxy Knox»**, debido a la revalidación del sistema y a la comprobación de la actualización OTA. Este comportamiento puede ocurrir; espera a que el dispositivo termine de arrancar.
+> Es posible que se produzca un bootloop una o dos veces, o un arranque lento en la pantalla de inicio **«Samsung Galaxy Knox»**, debido a la revalidación del sistema y a la comprobación de la actualización OTA. Este comportamiento se observó en el dispositivo probado; no está garantizado en otros dispositivos. Espera a que el dispositivo termine de arrancar.
 
 Una vez que el dispositivo haya reiniciado correctamente, intenta instalar la actualización.
 
@@ -105,7 +105,7 @@ Una vez que el dispositivo haya reiniciado correctamente, intenta instalar la ac
 Si la actualización no se instala y muestra errores, las únicas salidas son:
 
 - **Smart Switch**
-- **Odin** + firmware stock
+- **Odin** + firmware original
 
 ---
 
@@ -114,4 +114,4 @@ Si la actualización no se instala y muestra errores, las únicas salidas son:
 Probado en **Samsung Galaxy S26, One UI 9**: la actualización con el parche de seguridad de **noviembre de 2026**. La validación pasó y la actualización se descargó.
 
 > [!IMPORTANT]
-> **El exploit puede dejar de funcionar debido al incremento de la versión del bootloader (U5 → S6).**
+> En el dispositivo probado, la actualización incrementó la versión del bootloader (U5 → S6); por ello, el exploit puede dejar de funcionar.
