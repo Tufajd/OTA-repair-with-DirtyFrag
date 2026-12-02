@@ -12,7 +12,7 @@
 
 > [!WARNING]
 > **The patcher may stop working if you install updates.**
-> An OTA update raises the bootloader (for example, U5 → S6). After that, the DirtyFrag exploit may no longer run on the new version. If you still need the patcher, check compatibility first — and only then update.
+> An OTA update raises the bootloader version (for example, U5 → S6). After that, the DirtyFrag exploit may no longer run on the new version. If you still need the patcher, check compatibility first — and only then update.
 
 ---
 
@@ -26,7 +26,7 @@ A reference cheat-sheet for the case where your OTA updates stopped working afte
 
 | | Step | What it does |
 |:--:|---|---|
-| ⚡ | [Quick enable via ADB](#1-quick-enable-via-adb) | Enable all OTA/FOTA packages |
+| ⚡ | [Quickly re-enable OTA packages](#1-quickly-re-enable-ota-packages) | Enable all OTA/FOTA packages |
 | 🧩 | [“Package not found” error](#2-package-not-found-error) | Restore the removed system APK |
 | ✅ | [Verify packages](#3-verify-packages) | Make sure everything is in place |
 | 🔄 | [Reboot](#4-reboot) | System and OTA validation |
@@ -34,7 +34,7 @@ A reference cheat-sheet for the case where your OTA updates stopped working afte
 
 ---
 
-## 1. Quick enable via ADB
+## 1. Quickly re-enable OTA packages
 
 Connect the phone over ADB and enable all packages responsible for OTA/FOTA:
 
