@@ -89,14 +89,14 @@ If every package we enabled/installed shows up, the success rate is **80%**.
 ## 4. Reboot
 
 > [!CAUTION]
-> **The next step is important and key.**
+> **The next step is critical.**
 
-Once the packages validate, reboot the device.
+Once package verification is complete, reboot the device.
 
 > [!WARNING]
 > You may get a bootloop once or twice, or a long boot on the **“Samsung Galaxy Knox”** splash — due to the re-validation of the system and the OTA check. This is expected; give the device time.
 
-If the reboot succeeded — try installing the update.
+Once the device has rebooted successfully, try installing the update.
 
 ---
 
