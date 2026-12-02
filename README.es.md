@@ -12,13 +12,13 @@
 
 > [!WARNING]
 > **El parcheador puede dejar de funcionar si instalas las actualizaciones.**
-> Una actualización OTA eleva el bootloader (por ejemplo, U5 → S6). Después de eso, el exploit DirtyFrag puede dejar de ejecutarse en la nueva versión. Si todavía necesitas el parcheador, comprueba primero la compatibilidad y solo después actualiza.
+> Una actualización OTA incrementa la versión del bootloader (por ejemplo, U5 → S6). Después de eso, el exploit DirtyFrag puede dejar de ejecutarse en la nueva versión. Si todavía necesitas el parcheador, comprueba primero la compatibilidad y solo después actualiza.
 
 ---
 
 ## Qué es esto
 
-Una guía de referencia para el caso en que las actualizaciones OTA dejaron de funcionar tras la inyección del kernel mediante **DirtyFrag** (o sus forks). Aquí se explica cómo restaurar los paquetes OTA/FOTA **directamente desde el sistema en ejecución**, sin reflashear — y qué hacer si eso no funciona.
+Una guía de referencia para el caso en que las actualizaciones OTA dejaron de funcionar tras la inyección del kernel mediante **DirtyFrag** (o sus forks). Aquí se explica cómo restaurar los paquetes OTA/FOTA **directamente desde el sistema en ejecución**, sin necesidad de flashear, y qué hacer si eso no funciona.
 
 ---
 
@@ -26,15 +26,15 @@ Una guía de referencia para el caso en que las actualizaciones OTA dejaron de f
 
 | | Paso | Qué hace |
 |:--:|---|---|
-| ⚡ | [Enable rápido vía ADB](#1-enable-rápido-vía-adb) | Activar todos los paquetes OTA/FOTA |
+| ⚡ | [Reactivación rápida mediante ADB](#1-reactivación-rápida-mediante-adb) | Activar todos los paquetes OTA/FOTA |
 | 🧩 | [Error «paquete no encontrado»](#2-error-paquete-no-encontrado) | Restaurar el APK del sistema eliminado |
 | ✅ | [Verificación de paquetes](#3-verificación-de-paquetes) | Asegurarse de que todo está en su sitio |
-| 🔄 | [Reinicio](#4-reinicio) | Validación del sistema y de la OTA |
+| 🔄 | [Reinicio](#4-reinicio) | Validación del sistema y de la actualización OTA |
 | 🆘 | [Si no funcionó](#5-si-no-funcionó) | Smart Switch / Odin |
 
 ---
 
-## 1. Enable rápido vía ADB
+## 1. Reactivación rápida mediante ADB
 
 Conecta el teléfono por ADB y activa todos los paquetes responsables de OTA/FOTA:
 
@@ -46,7 +46,7 @@ adb shell pm enable --user 0 com.sec.android.app.updater
 adb shell pm enable --user 0 com.samsung.sdm
 ```
 
-`com.samsung.sdm` es un paquete de reserva — actívalo por si acaso.
+`com.samsung.sdm` es un paquete de reserva: actívalo por si acaso.
 
 Esto activa todos los paquetes necesarios para OTA/FOTA.
 
@@ -54,7 +54,7 @@ Esto activa todos los paquetes necesarios para OTA/FOTA.
 
 ## 2. Error «paquete no encontrado»
 
-Si aparece un enorme **log de JAVA**, en el 60–70% de los casos contiene el error de que el paquete no se encuentra. Se soluciona así:
+Si aparece un log de JAVA enorme, en el 60–70% de los casos el error indica que el paquete no se encuentra. Se soluciona así:
 
 ```bash
 adb shell cmd package install-existing com.wssyncmldm
@@ -62,7 +62,7 @@ adb shell cmd package install-existing com.wssyncmldm
 
 Por qué funciona: lo más probable es que el script simplemente **elimine la aplicación** para evitar las actualizaciones. Pero la aplicación debe volver a instalarse, ya que está en la partición del sistema.
 
-Si no se instaló — flashea el kernel / firmware stock. O intenta buscar el paquete APK por separado, aunque es poco probable que lo consigas.
+Si no se instaló, flashea el kernel o el firmware stock. O intenta buscar el paquete APK por separado, aunque es poco probable que lo consigas.
 
 ---
 
@@ -82,7 +82,7 @@ Paquetes habilitados:
 adb shell pm list packages -e | grep -iE "wssyncmldm|soagent|updatecenter|sdm"
 ```
 
-Si aparecen todos los paquetes que activamos/instalamos, el éxito es del **80%**.
+Si aparecen todos los paquetes que activamos o instalamos, la probabilidad de éxito se estima en un **80%**.
 
 ---
 
@@ -91,18 +91,18 @@ Si aparecen todos los paquetes que activamos/instalamos, el éxito es del **80%*
 > [!CAUTION]
 > **El siguiente paso es importante y clave.**
 
-Cuando los paquetes validen, reinicia el dispositivo.
+Una vez verificados los paquetes, reinicia el dispositivo.
 
 > [!WARNING]
-> Puede haber un bootloop una o dos veces, o un arranque largo en la pantalla de inicio **«Samsung Galaxy Knox»** — debido a la revalidación del sistema y a la comprobación OTA. Es de esperar; dale tiempo al dispositivo.
+> Es posible que se produzca un bootloop una o dos veces, o un arranque lento en la pantalla de inicio **«Samsung Galaxy Knox»**, debido a la revalidación del sistema y a la comprobación de la actualización OTA. Este comportamiento puede ocurrir; espera a que el dispositivo termine de arrancar.
 
-Si el reinicio se completó — intenta instalar la actualización.
+Si el reinicio se completó, intenta instalar la actualización.
 
 ---
 
 ## 5. Si no funcionó
 
-Si la actualización no se instala y da errores — las únicas salidas son:
+Si la actualización no se instala y muestra errores, las únicas salidas son:
 
 - **Smart Switch**
 - **Odin** + firmware stock
@@ -111,7 +111,7 @@ Si la actualización no se instala y da errores — las únicas salidas son:
 
 ## Probado
 
-Probado en **Samsung Galaxy S26, One UI 9** — la actualización con el parche de seguridad de **noviembre de 2026**. La validación pasó y la actualización se descargó.
+Probado en **Samsung Galaxy S26, One UI 9**: la actualización con el parche de seguridad de **noviembre de 2026**. La validación pasó y la actualización se descargó.
 
 > [!IMPORTANT]
-> **El exploit puede dejar de funcionar debido al aumento del bootloader — U5 → S6.**
+> **El exploit puede dejar de funcionar debido al incremento de la versión del bootloader (U5 → S6).**
