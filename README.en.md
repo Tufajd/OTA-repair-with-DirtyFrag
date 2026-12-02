@@ -12,7 +12,7 @@
 
 > [!WARNING]
 > **The patcher may stop working if you install updates.**
-> An OTA update raises the bootloader version (for example, U5 → S6). After that, the DirtyFrag exploit may no longer run on the new version. If you still need the patcher, check compatibility first — and only then update.
+> An OTA update may raise the bootloader version (on the tested device — U5 → S6). Not every OTA bumps the bootloader revision. If you still need the patcher, check compatibility first — and only then update.
 
 ---
 
@@ -48,19 +48,19 @@ adb shell pm enable --user 0 com.samsung.sdm
 
 `com.samsung.sdm` is a spare package — enable it just in case.
 
-This activates all the packages needed for OTA/FOTA.
+This activates all the packages needed for OTA/FOTA. This list comes from the tested device: the presence and names of the packages may vary between One UI firmware versions and regions.
 
 ---
 
 ## 2. “Package not found” error
 
-If a huge **JAVA log** shows up, then in 60–70% of cases it contains the error that the package was not found. The fix:
+If a huge **Java log** shows up, then in 60–70% of cases it contains the error that the package was not found. The fix:
 
 ```bash
 adb shell cmd package install-existing com.wssyncmldm
 ```
 
-Why this works: most likely the script simply **removes the app** to prevent updates. But the app itself should install back, since it lives in the system partition.
+Why this works: most likely the script simply **removes the app** to prevent updates. But the app should be restored, since it lives in the system partition.
 
 If it didn’t install — flash the kernel / stock firmware. Or try to find the APK package separately, but that is unlikely to succeed.
 
@@ -82,7 +82,7 @@ Enabled packages:
 adb shell pm list packages -e | grep -iE "wssyncmldm|soagent|updatecenter|sdm"
 ```
 
-If every package we enabled/installed shows up, the success rate is **80%**.
+If every package we enabled/installed shows up, the estimated success rate is about **80%** (the author’s rough estimate on the tested device, not a statistical measurement).
 
 ---
 
@@ -94,7 +94,7 @@ If every package we enabled/installed shows up, the success rate is **80%**.
 Once package verification is complete, reboot the device.
 
 > [!WARNING]
-> You may get a bootloop once or twice, or a long boot on the **“Samsung Galaxy Knox”** splash — due to the re-validation of the system and the OTA check. This is expected; give the device time.
+> You may get a bootloop once or twice, or a long boot on the **“Samsung Galaxy Knox”** splash — due to the re-validation of the system and the OTA check. This behavior was observed on the tested device; it is not guaranteed on other devices. Give the device time.
 
 Once the device has rebooted successfully, try installing the update.
 
@@ -114,4 +114,4 @@ If the update won’t install and throws errors — the only ways out are:
 Tested on **Samsung Galaxy S26, One UI 9** — the update with the **November 2026** security patch. Validation passed and the update downloaded.
 
 > [!IMPORTANT]
-> **The exploit may stop working due to the bootloader bump — U5 → S6.**
+> On the tested device the update raised the bootloader **U5 → S6**; the exploit may stop working because of it.
