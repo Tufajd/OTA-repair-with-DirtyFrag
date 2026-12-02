@@ -1,0 +1,117 @@
+<div align="center">
+
+# OTA repair with DirtyFrag
+
+**Reference: restoring OTA/FOTA after kernel injection via DirtyFrag (and its forks)**
+
+[🇷🇺 Русский](README.md) · [🇬🇧 English](README.en.md) · [🇪🇸 Español](README.es.md)
+
+</div>
+
+---
+
+> [!WARNING]
+> **The patcher may stop working if you install updates.**
+> An OTA update raises the bootloader (for example, U5 → S6). After that, the DirtyFrag exploit may no longer run on the new version. If you still need the patcher, check compatibility first — and only then update.
+
+---
+
+## What this is
+
+A reference cheat-sheet for the case where your OTA updates stopped working after kernel injection via **DirtyFrag** (or its forks). It covers how to restore the OTA/FOTA packages **directly from within the running system**, without reflashing — and what to do if that fails.
+
+---
+
+## Navigation cards
+
+| | Step | What it does |
+|:--:|---|---|
+| ⚡ | [Quick enable via ADB](#1-quick-enable-via-adb) | Enable all OTA/FOTA packages |
+| 🧩 | [“Package not found” error](#2-package-not-found-error) | Restore the removed system APK |
+| ✅ | [Verify packages](#3-verify-packages) | Make sure everything is in place |
+| 🔄 | [Reboot](#4-reboot) | System and OTA validation |
+| 🆘 | [If it didn’t help](#5-if-it-didnt-help) | Smart Switch / Odin |
+
+---
+
+## 1. Quick enable via ADB
+
+Connect the phone over ADB and enable all packages responsible for OTA/FOTA:
+
+```bash
+adb shell pm enable --user 0 com.sec.android.soagent
+adb shell pm enable --user 0 com.wssyncmldm
+adb shell pm enable --user 0 com.samsung.android.app.updatecenter
+adb shell pm enable --user 0 com.sec.android.app.updater
+adb shell pm enable --user 0 com.samsung.sdm
+```
+
+`com.samsung.sdm` is a spare package — enable it just in case.
+
+This activates all the packages needed for OTA/FOTA.
+
+---
+
+## 2. “Package not found” error
+
+If a huge **JAVA log** shows up, then in 60–70% of cases it contains the error that the package was not found. The fix:
+
+```bash
+adb shell cmd package install-existing com.wssyncmldm
+```
+
+Why this works: most likely the script simply **removes the app** to prevent updates. But the app itself should install back, since it lives in the system partition.
+
+If it didn’t install — flash the kernel / stock firmware. Or try to find the APK package separately, but that is unlikely to succeed.
+
+---
+
+## 3. Verify packages
+
+After installing, check that the packages are in place.
+
+System packages:
+
+```bash
+adb shell pm list packages -s | grep -iE "wssyncmldm|sdm|updater|soagent"
+```
+
+Enabled packages:
+
+```bash
+adb shell pm list packages -e | grep -iE "wssyncmldm|soagent|updatecenter|sdm"
+```
+
+If every package we enabled/installed shows up, the success rate is **80%**.
+
+---
+
+## 4. Reboot
+
+> [!CAUTION]
+> **The next step is important and key.**
+
+Once the packages validate, reboot the device.
+
+> [!WARNING]
+> You may get a bootloop once or twice, or a long boot on the **“Samsung Galaxy Knox”** splash — due to the re-validation of the system and the OTA check. This is expected; give the device time.
+
+If the reboot succeeded — try installing the update.
+
+---
+
+## 5. If it didn’t help
+
+If the update won’t install and throws errors — the only ways out are:
+
+- **Smart Switch**
+- **Odin** + stock firmware
+
+---
+
+## Tested
+
+Tested on **Samsung Galaxy S26, One UI 9** — the update with the **November 2026** security patch. Validation passed and the update downloaded.
+
+> [!IMPORTANT]
+> **The exploit may stop working due to the bootloader bump — U5 → S6.**
