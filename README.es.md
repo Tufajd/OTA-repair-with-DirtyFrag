@@ -82,21 +82,21 @@ Paquetes habilitados:
 adb shell pm list packages -e | grep -iE "wssyncmldm|soagent|updatecenter|sdm"
 ```
 
-Si aparecen todos los paquetes que activamos o instalamos, la probabilidad de éxito se estima en un **80%**.
+Si aparecen todos los paquetes que activamos o instalamos, la tasa de éxito se estima en un **80%**.
 
 ---
 
 ## 4. Reinicio
 
 > [!CAUTION]
-> **El siguiente paso es importante y clave.**
+> **El siguiente paso es crítico.**
 
-Una vez verificados los paquetes, reinicia el dispositivo.
+Una vez completada la verificación de los paquetes, reinicia el dispositivo.
 
 > [!WARNING]
 > Es posible que se produzca un bootloop una o dos veces, o un arranque lento en la pantalla de inicio **«Samsung Galaxy Knox»**, debido a la revalidación del sistema y a la comprobación de la actualización OTA. Este comportamiento puede ocurrir; espera a que el dispositivo termine de arrancar.
 
-Si el reinicio se completó, intenta instalar la actualización.
+Una vez que el dispositivo haya reiniciado correctamente, intenta instalar la actualización.
 
 ---
 
